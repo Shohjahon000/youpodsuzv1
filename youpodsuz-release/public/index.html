@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>YouPods.uz — Siz uchun yaxshi ovoz</title>
+  <meta name="description" content="Premium simsiz quloqchinlar va geymer aksessuarlari. Modelingizni tanlang va Uzum Market’da buyurtma bering.">
+  <meta name="theme-color" content="#0a0a14">
+  <link rel="icon" href="/images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=5">
+</head>
+<body>
+
+<!-- ══════════ FLOATING GLASS NAVBAR (shopland.uz style) ══════════ -->
+<header class="site-nav" id="navbar">
+  <div class="nav-inner">
+    <a href="/" class="brand-pill">
+      <img src="/images/logo.jpg" alt="YouPods.uz" width="34" height="34">
+      <span>YouPods<span class="accent">.uz</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#catalog" data-i18n="nav.catalog">Katalog</a>
+      <a href="#promosSection" data-i18n="nav.promos">Aksiyalar</a>
+      <a href="#videosSection" data-i18n="nav.videos">Video obzorlar</a>
+      <a href="#about" data-i18n="nav.about">Biz haqimizda</a>
+      <a href="#care" data-i18n="nav.care">Kafolat</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="lang-control" id="langSwitch" data-active="uz">
+        <span class="lang-indicator"></span>
+        <button class="lang-btn active" data-lang="uz" aria-pressed="true">UZ</button>
+        <button class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ══════════ 01 · HERO (shopland.uz 2-col editorial + flagship card) ══════════ -->
+  <section class="hero" id="top">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow animate-in" data-i18n="hero.eyebrow">YouPods.uz · Rasmiy do'kon</p>
+        <h1 class="animate-in">
+          <span data-i18n="hero.h1a">Siz uchun</span>
+          <em data-i18n="hero.h1b">yaxshi ovoz.</em>
+        </h1>
+        <p class="hero-lead animate-in" data-i18n="hero.subtitle">Premium simsiz quloqchinlar va geymer aksessuarlari. Modelingizni tanlang va Uzum Market’da buyurtma bering.</p>
+
+        <div class="hero-actions animate-in">
+          <a href="#catalog" class="btn btn-primary btn-lg" data-i18n="hero.cta">Katalogni ko'rish ↓</a>
+          <a href="#care" class="btn btn-outline" data-i18n="hero.care">Kafolat haqida</a>
+        </div>
+
+        <div class="hero-proof animate-in">
+          <strong id="heroProofCount">128<span>+</span></strong>
+          <span data-i18n="hero.proof">Uzum Market orqali muvaffaqiyatli buyurtmalar</span>
+        </div>
+      </div>
+
+      <div class="hero-featured animate-in" id="heroFeatured">
+        <div class="hero-featured-card">
+          <img src="/images/logo.jpg" alt="YouPods.uz">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ PROMOTIONS / BANNERS ══════════ -->
+  <section class="promos-section" id="promosSection" style="display:none">
+    <div class="container">
+      <div class="promos-grid" id="promosGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 02 · CATALOG + CATEGORY FILTER + SEARCH ══════════ -->
+  <section class="catalog" id="catalog">
+    <div class="container">
+      <div class="catalog-head reveal">
+        <div>
+          <p class="eyebrow" data-i18n="cat.eyebrow">Modellar va aksessuarlar</p>
+          <h2 class="section-title-left" data-i18n="cat.title">Katalog</h2>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="category-tabs" id="categoryTabs"></div>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <div class="pagination" id="catalogPagination"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ VIDEO OBZORLAR (YOUTUBE) ══════════ -->
+  <section class="videos-section" id="videosSection" style="display:none">
+    <div class="container">
+      <p class="eyebrow">YouTube</p>
+      <h2 class="section-title-left" data-i18n="videos.title">Video obzorlar</h2>
+      <div class="videos-grid" id="videosGrid"></div>
+    </div>
+  </section>
+
+  <!-- YouTube Modal -->
+  <div class="yt-modal" id="ytModal" onclick="closeYtModal(event)">
+    <div class="yt-modal-inner">
+      <button class="yt-modal-close" onclick="closeYtModal()" aria-label="Close">✕</button>
+      <div class="yt-frame-wrap" id="ytFrameWrap"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ 03 · ABOUT / STORY ══════════ -->
+  <section class="about" id="about">
+    <div class="container">
+      <p class="eyebrow reveal" data-i18n="about.eyebrow">Do'kon haqida</p>
+      <h2 class="section-title-left reveal" data-i18n="about.title">Biz haqimizda</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p data-i18n="about.t1">YouPods.uz — O'zbekistondagi ishonchli quloqchinlar va aksessuarlar do'koni. Biz Uzum Market platformasi orqali sifatli mahsulotlarni qulay narxlarda taqdim etamiz.</p>
+          <p data-i18n="about.t2">Har bir mahsulot jo'natilishdan oldin tekshiriladi va rasmiy kafolat bilan yetkaziladi.</p>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat">
+            <span class="stat-num" id="statSold">0</span>
+            <span class="stat-label" data-i18n="about.sold">Sotilgan</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statProducts">0</span>
+            <span class="stat-label" data-i18n="about.products">Mahsulot</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statRating">0</span>
+            <span class="stat-label" data-i18n="about.rating">Reyting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 04 · CARE / WARRANTY (shopland.uz style) ══════════ -->
+  <section class="care-section" id="care">
+    <div class="container">
+      <div class="care-card reveal">
+        <div class="care-grid">
+          <div class="care-item">
+            <div class="feature-icon">🛡️</div>
+            <h3 data-i18n="feat.w.t">6 oy kafolat</h3>
+            <p data-i18n="feat.w.d">Barcha mahsulotlarga rasmiy kafolat beramiz</p>
+          </div>
+          <div class="care-item">
+            <div class="feature-icon">🚚</div>
+            <h3 data-i18n="feat.d.t">Tez yetkazib berish</h3>
+            <p data-i18n="feat.d.d">Uzum Market orqali O'zbekiston bo'ylab 1 kunda yetkazish</p>
+          </div>
+          <div class="care-item">
+            <div class="feature-icon">💬</div>
+            <h3 data-i18n="feat.p.t">Doimiy aloqa</h3>
+            <p data-i18n="feat.p.d">Savollaringiz bo'lsa Telegram orqali tezkor yordam</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/images/logo.jpg" alt="YouPods.uz" width="48" height="48">
+        <div>
+          <strong>YouPods.uz</strong>
+          <p data-i18n="hero.tag">Siz uchun yaxshi ovoz</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog" data-i18n="nav.catalog">Katalog</a>
+        <a href="#promosSection" data-i18n="nav.promos">Aksiyalar</a>
+        <a href="#videosSection" data-i18n="nav.videos">Video obzorlar</a>
+        <a href="#about" data-i18n="nav.about">Biz haqimizda</a>
+        <a href="#care" data-i18n="nav.care">Kafolat</a>
+        <a href="https://uzum.uz" target="_blank" rel="noopener">Uzum Market ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 YouPods.uz — <span data-i18n="footer.rights">Barcha huquqlar himoyalangan</span></p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Yuqoriga">
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 15V5m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="/js/app.js?v=5"></script>
+</body>
+</html>

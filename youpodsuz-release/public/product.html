@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Mahsulot — YouPods.uz</title>
+  <meta name="theme-color" content="#0a0a14">
+  <link rel="icon" href="/images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=6">
+</head>
+<body>
+
+<!-- ══════════ FLOATING GLASS NAVBAR ══════════ -->
+<header class="site-nav" id="navbar">
+  <div class="nav-inner">
+    <a href="/" class="brand-pill">
+      <img src="/images/logo.jpg" alt="YouPods.uz" width="34" height="34">
+      <span>YouPods<span class="accent">.uz</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="/#catalog" data-i18n="nav.catalog">Katalog</a>
+      <a href="/#about" data-i18n="nav.about">Biz haqimizda</a>
+      <a href="/#care" data-i18n="nav.care">Kafolat</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="lang-control" id="langSwitch" data-active="uz">
+        <span class="lang-indicator"></span>
+        <button class="lang-btn active" data-lang="uz" aria-pressed="true">UZ</button>
+        <button class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ PRODUCT DETAIL PAGE ══════════ -->
+<main class="product-page">
+  <div class="container">
+    <div class="product-page-topbar">
+      <a href="/#catalog" class="btn-back">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M12.5 15l-5-5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="detail.back">Katalogga qaytish</span>
+      </a>
+      <div class="product-page-nav" id="productPageNav"></div>
+    </div>
+
+    <div id="productDetailContent">
+      <div class="reviews-empty" style="padding:60px 20px">Yuklanmoqda...</div>
+    </div>
+  </div>
+</main>
+
+<!-- ══════════ YOUTUBE MODAL ══════════ -->
+<div class="yt-modal" id="ytModal" onclick="closeYtModal(event)">
+  <div class="yt-modal-inner">
+    <button class="yt-modal-close" onclick="closeYtModal()" aria-label="Close">✕</button>
+    <div class="yt-frame-wrap" id="ytFrameWrap"></div>
+  </div>
+</div>
+
+<!-- ══════════ LIGHTBOX ══════════ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/images/logo.jpg" alt="YouPods.uz" width="48" height="48">
+        <div>
+          <strong>YouPods.uz</strong>
+          <p data-i18n="hero.tag">Siz uchun yaxshi ovoz</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/#catalog" data-i18n="nav.catalog">Katalog</a>
+        <a href="/#about" data-i18n="nav.about">Biz haqimizda</a>
+        <a href="/#care" data-i18n="nav.care">Kafolat</a>
+        <a href="https://uzum.uz" target="_blank" rel="noopener">Uzum Market ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 YouPods.uz — <span data-i18n="footer.rights">Barcha huquqlar himoyalangan</span></p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Yuqoriga">
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 15V5m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="/js/product.js?v=5"></script>
+</body>
+</html>
